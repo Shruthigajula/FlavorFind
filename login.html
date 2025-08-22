@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - FlavorFind</title>
+  <link rel="stylesheet" href="style.css" />
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: url(flavor-find1.jpg) no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+  }
+
+  .login-container {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 40px 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    position: relative;
+    z-index: 1; 
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #343a40;
+  }
+
+  .login-form input {
+    width: 100%;
+    padding: 18px 15px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .login-form input:focus {
+    border-color: #4caf50;
+  }
+
+  .login-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background-color: #90ee90;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .login-button:hover {
+    background-color: #76d376;
+  }
+
+  .message {
+    margin-top: 15px;
+    font-size: 0.95rem;
+    color: #dc3545;
+  }
+</style>
+
+</head>
+<body>
+  <div class="login-container">
+    <h1>FlavorFind Login</h1>
+    <form id="login-form" class="login-form">
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit" class="login-button">Login</button>
+    </form>
+    <div class="message" id="login-message"></div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("login-form");
+    const loginMessage = document.getElementById("login-message");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!username || !password) {
+        loginMessage.textContent = "Please enter both fields.";
+        return;
+      }
+
+      localStorage.setItem("flavorUser", JSON.stringify({ username, password }));
+      localStorage.setItem("loggedIn", "true");
+      sessionStorage.setItem("lastActive", Date.now().toString());
+
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

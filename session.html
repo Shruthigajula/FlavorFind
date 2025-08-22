@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Session - FlavorFind</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="flavorfind-container">
+    <h1>Last Viewed Recipe</h1>
+    <div id="last-recipe"></div>
+    <button onclick="window.location.href='index.html'">Back to Search</button>
+  </div>
+
+  <script>
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+
+    const recipeData = sessionStorage.getItem("lastViewedRecipe");
+    const container = document.getElementById("last-recipe");
+
+    if (recipeData) {
+      const recipe = JSON.parse(recipeData);
+      container.innerHTML = `
+        <h2>${recipe.strMeal}</h2>
+        <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}" style="max-width: 300px;">
+        <p><strong>Category:</strong> ${recipe.strCategory}</p>
+        <p><strong>Area:</strong> ${recipe.strArea}</p>
+        <p>${recipe.strInstructions.substring(0, 300)}...</p>
+      `;
+    } else {
+      container.innerHTML = "<p>No recipe viewed in this session.</p>";
+    }
+  </script>
+</body>
+</html>
